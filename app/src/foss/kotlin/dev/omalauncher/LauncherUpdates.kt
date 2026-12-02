@@ -73,7 +73,7 @@ class LauncherUpdates(
 
         val FDROID_CLIENTS = setOf("org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify", "com.machiav3lli.fdroid")
 
-        private val TAG_VERSION = Regex("""v(\d+(?:\.\d+)*)""")
+        private val TAG_VERSION = Regex("""v(\d+(?:\.\d+)*(?:-[A-Za-z0-9.]+)?)""")
 
         /** GitHub releases also hold drafts, pre-releases and tags that aren't the app's, like mesa-zink-…; the app's are like v1.5.0. */
         fun newerRelease(
@@ -91,17 +91,32 @@ class LauncherUpdates(
             return versions.filter { compareVersions(it.first, current) > 0 }.maxWithOrNull { a, b -> compareVersions(a.first, b.first) }
         }
 
+        private val DIGITS = Regex("""\d+""")
+
         fun compareVersions(
             a: String,
             b: String,
         ): Int {
-            val x = a.split('.').map { it.toIntOrNull() ?: 0 }
-            val y = b.split('.').map { it.toIntOrNull() ?: 0 }
+            val aCore = a.substringBefore('-')
+            val bCore = b.substringBefore('-')
+            val x = aCore.split('.').map { it.toIntOrNull() ?: 0 }
+            val y = bCore.split('.').map { it.toIntOrNull() ?: 0 }
             for (i in 0 until maxOf(x.size, y.size)) {
                 val c = x.getOrElse(i) { 0 }.compareTo(y.getOrElse(i) { 0 })
                 if (c != 0) return c
             }
-            return 0
+            val aSuffix = a.substringAfter('-', "").ifEmpty { null }
+            val bSuffix = b.substringAfter('-', "").ifEmpty { null }
+            if (aSuffix == null && bSuffix == null) return 0
+            if (aSuffix == null) return 1
+            if (bSuffix == null) return -1
+            val aNums = DIGITS.findAll(aSuffix).map { it.value.toIntOrNull() ?: 0 }.toList()
+            val bNums = DIGITS.findAll(bSuffix).map { it.value.toIntOrNull() ?: 0 }.toList()
+            for (i in 0 until maxOf(aNums.size, bNums.size)) {
+                val c = aNums.getOrElse(i) { 0 }.compareTo(bNums.getOrElse(i) { 0 })
+                if (c != 0) return c
+            }
+            return aSuffix.compareTo(bSuffix)
         }
     }
 }

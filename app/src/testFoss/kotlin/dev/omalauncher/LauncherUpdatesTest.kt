@@ -36,5 +36,15 @@ class LauncherUpdatesTest {
         assertTrue(compareVersions("1.10.0", "1.9.2") > 0)
         assertTrue(compareVersions("0.20.0", "1.0.0") < 0)
         assertEquals(0, compareVersions("1.4", "1.4.0"))
+        assertEquals(0, compareVersions("1.15.0-ext", "1.15.0-ext"))
+        assertTrue(compareVersions("1.15.1-ext", "1.15.0-ext") > 0)
+        assertTrue(compareVersions("1.15.0-ext2", "1.15.0-ext") > 0)
+        assertTrue(compareVersions("1.15.0-ext10", "1.15.0-ext2") > 0)
+    }
+
+    @Test fun findsNewerExtendedRelease() {
+        val json = releases(release("v1.15.0-ext"), release("v1.15.1-ext"))
+        assertEquals("1.15.1-ext" to "https://github.com/x/releases/tag/v1.15.1-ext", newerRelease(json, "1.15.0-ext"))
+        assertNull(newerRelease(releases(release("v1.15.0-ext")), "1.15.0-ext"))
     }
 }
