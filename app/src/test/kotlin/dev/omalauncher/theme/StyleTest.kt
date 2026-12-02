@@ -127,7 +127,7 @@ class StyleTest {
         assertEquals(6, Style()[Style.COLUMNS])
         val five = Toml.parse("[home]\ncolumns = 5\n")
         assertEquals(5, StyleFile.decode(five).style[Style.COLUMNS])
-        assertEquals("version = 1\n\n[home]\ncolumns = 5\n", Toml.write(StyleFile.encode(five, Style().with(Style.COLUMNS, 5)), ""))
+        assertEquals("version = ${StyleFile.VERSION}\n\n[home]\ncolumns = 5\n", Toml.write(StyleFile.encode(five, Style().with(Style.COLUMNS, 5)), ""))
         for (bad in listOf(5.5, 3.0, 10.0)) {
             val decoded = StyleFile.decode(mapOf("home.columns" to bad), Style().with(Style.COLUMNS, 5))
             assertEquals(5, decoded.style[Style.COLUMNS])
