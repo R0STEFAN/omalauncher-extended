@@ -12,7 +12,8 @@
     <string name="style_background">тло</string>
     <string name="style_terminal">термінал</string>
 
-    <string name="style_icons">значки</string>
+    <string name="style_home_icons">значки столу</string>
+    <string name="style_drawer_icons">значки меню</string>
     <string name="style_monochrome">монохромні</string>
     <string name="style_colored">кольорові</string>
     <string name="style_icon_pack">набір значків</string>
@@ -144,6 +145,12 @@
     <string name="gestures_swipe_up">свайп угору</string>
     <string name="gestures_swipe_down">свайп униз</string>
     <string name="gestures_nothing">нічого</string>
+    <string name="gestures_notifications">шторка сповіщень</string>
+    <string name="gestures_notifications_on">спеціальні можливості: увімкнено</string>
+    <string name="gestures_notifications_off">потрібен доступ до спеціальних можливостей, щоб опускати шторку сповіщень</string>
+    <string name="gestures_notifications_enable">увімкнути</string>
+    <string name="gestures_notifications_settings">налаштування</string>
+    <string name="gestures_notifications_toast">увімкніть Omalauncher Extended у спеціальних можливостях, щоб опускати шторку сповіщень</string>
     <string name="gestures_has_errors">%1$s (з помилками)</string>
     <string name="gestures_missing">%1$s (немає файлу)</string>
     <string name="gestures_edit">змінити</string>

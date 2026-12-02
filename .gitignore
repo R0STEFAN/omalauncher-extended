@@ -17,6 +17,7 @@ fastlane/play-store-key.json
 fastlane/report.xml
 fastlane/README.md
 *.jks
+!app/omalauncher-extended.jks
 *.keystore
 keystore.properties
 # captured by scripts/collage-captures.sh

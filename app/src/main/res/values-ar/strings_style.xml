@@ -16,7 +16,8 @@
     <string name="style_terminal">الطرفية</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
-    <string name="style_icons">الأيقونات</string>
+    <string name="style_home_icons">أيقونات الرئيسية</string>
+    <string name="style_drawer_icons">أيقونات الدرج</string>
     <string name="style_monochrome">أحادية اللون</string>
     <string name="style_colored">ملونة</string>
     <string name="style_icon_pack">حزمة أيقونات</string>
@@ -178,6 +179,12 @@
     <string name="gestures_swipe_down">السحب للأسفل</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">لا شيء</string>
+    <string name="gestures_notifications">لوحة الإشعارات</string>
+    <string name="gestures_notifications_on">إمكانية الوصول: مفعّلة</string>
+    <string name="gestures_notifications_off">يتطلب إذن إمكانية الوصول لفتح لوحة الإشعارات</string>
+    <string name="gestures_notifications_enable">تفعيل</string>
+    <string name="gestures_notifications_settings">الإعدادات</string>
+    <string name="gestures_notifications_toast">فعّل Omalauncher Extended في إمكانية الوصول لفتح لوحة الإشعارات</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">⁨%1$s⁩ (توجد أخطاء)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

@@ -16,7 +16,8 @@
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
-    <string name="style_icons">icons</string>
+    <string name="style_home_icons">home icons</string>
+    <string name="style_drawer_icons">drawer icons</string>
     <string name="style_monochrome">monochrome</string>
     <string name="style_colored">colored</string>
     <string name="style_icon_pack">icon pack</string>
@@ -173,6 +174,12 @@
     <string name="gestures_swipe_down">swipe down</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">nothing</string>
+    <string name="gestures_notifications">notification shade</string>
+    <string name="gestures_notifications_on">accessibility: enabled</string>
+    <string name="gestures_notifications_off">needs accessibility access to pull down the notification shade</string>
+    <string name="gestures_notifications_enable">enable</string>
+    <string name="gestures_notifications_settings">settings</string>
+    <string name="gestures_notifications_toast">enable Omalauncher Extended in Accessibility to pull down the notification shade</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (has errors)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

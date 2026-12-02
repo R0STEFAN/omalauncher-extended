@@ -21,7 +21,7 @@ android {
     ndkVersion = prootNdk
 
     defaultConfig {
-        applicationId = "dev.omalauncher"
+        applicationId = "dev.omalauncher.extended"
         minSdk = 29
         targetSdk = 37
         versionCode = 51
@@ -65,6 +65,12 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true }
 
     signingConfigs {
+        create("fork") {
+            storeFile = file("omalauncher-extended.jks")
+            storePassword = "omalauncher-extended"
+            keyAlias = "omalauncher-extended"
+            keyPassword = "omalauncher-extended"
+        }
         create("release") {
             uploadKey?.let {
                 storeFile = rootProject.file(it.getProperty("storeFile"))
@@ -77,11 +83,14 @@ android {
 
     buildTypes {
         // en-XA and ar-XB: text that stays plain English or left-to-right there isn't in res/ yet.
-        debug { isPseudoLocalesEnabled = true }
+        debug {
+            isPseudoLocalesEnabled = true
+            signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "fork")
+        }
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro", "proguard-reproducible.pro")
-            signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
+            signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "fork")
         }
     }
 }

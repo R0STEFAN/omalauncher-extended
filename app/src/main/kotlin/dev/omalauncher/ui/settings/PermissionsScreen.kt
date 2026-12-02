@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.ShadeAccessibilityService
 import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.ActionsRow
@@ -212,6 +213,13 @@ fun PermissionsScreen(
                     runtime.widgets.media.granted,
                     runtime.widgets.media::openAccessSettings,
                     runtime.widgets.media::openAccessSettings,
+                ),
+                Permission(
+                    R.string.permissions_accessibility,
+                    stringResource(R.string.permissions_accessibility_uses),
+                    ShadeAccessibilityService.isEnabled(context),
+                    { ShadeAccessibilityService.openSettings(context) },
+                    { ShadeAccessibilityService.openSettings(context) },
                 ),
             )
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {

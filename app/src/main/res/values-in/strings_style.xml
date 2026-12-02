@@ -12,7 +12,8 @@
     <string name="style_background">latar belakang</string>
     <string name="style_terminal">terminal</string>
 
-    <string name="style_icons">ikon</string>
+    <string name="style_home_icons">ikon beranda</string>
+    <string name="style_drawer_icons">ikon laci</string>
     <string name="style_monochrome">monokrom</string>
     <string name="style_colored">berwarna</string>
     <string name="style_icon_pack">paket ikon</string>
@@ -138,6 +139,12 @@
     <string name="gestures_swipe_up">geser ke atas</string>
     <string name="gestures_swipe_down">geser ke bawah</string>
     <string name="gestures_nothing">tidak ada</string>
+    <string name="gestures_notifications">panel notifikasi</string>
+    <string name="gestures_notifications_on">aksesibilitas: aktif</string>
+    <string name="gestures_notifications_off">perlu akses aksesibilitas untuk menarik panel notifikasi</string>
+    <string name="gestures_notifications_enable">aktifkan</string>
+    <string name="gestures_notifications_settings">setelan</string>
+    <string name="gestures_notifications_toast">aktifkan Omalauncher Extended di Aksesibilitas untuk membuka notifikasi</string>
     <string name="gestures_has_errors">%1$s (ada error)</string>
     <string name="gestures_missing">%1$s (hilang)</string>
     <string name="gestures_edit">edit</string>

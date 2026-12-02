@@ -145,7 +145,7 @@ class StyleTest {
         assertEquals(true, decoded.style[Style.TILE_FROST])
         assertEquals(emptyList<String>(), decoded.problems)
         assertEquals(1.0, StyleFile.decode(Toml.parse("[widgets]\nopacity = 1\n")).style[Style.TILE_OPACITY], 0.0)
-        assertEquals("version = 1\n\n[widgets]\nopacity = 0.6\nfrost = true\n", Toml.write(StyleFile.encode(t, decoded.style), ""))
+        assertEquals("version = ${StyleFile.VERSION}\n\n[widgets]\nopacity = 0.6\nfrost = true\n", Toml.write(StyleFile.encode(t, decoded.style), ""))
         val previous = Style().with(Style.TILE_OPACITY, 0.7)
         val bad = StyleFile.decode(mapOf("widgets.opacity" to 1.5, "widgets.frost" to "yes"), previous)
         assertEquals(0.7, bad.style[Style.TILE_OPACITY], 0.0)
@@ -192,5 +192,36 @@ class StyleTest {
 
     @Test fun aMigrationPerVersion() {
         assertEquals(StyleFile.VERSION - 1, StyleFile.MIGRATIONS.size)
+    }
+
+    @Test fun migratesMonochromeIconsToHomeAndDrawer() {
+        val v1 = Toml.parse("version = 1\n[icons]\nmonochrome = true\n")
+        StyleFile.migrate(v1)
+        val decoded = StyleFile.decode(v1)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertTrue(decoded.style[Style.MONOCHROME_HOME_ICONS])
+        assertTrue(decoded.style[Style.MONOCHROME_DRAWER_ICONS])
+
+        val versionless = Toml.parse("[icons]\nmonochrome = true\n")
+        StyleFile.migrate(versionless)
+        val decodedVersionless = StyleFile.decode(versionless)
+        assertEquals(emptyList<String>(), decodedVersionless.problems)
+        assertTrue(decodedVersionless.style[Style.MONOCHROME_HOME_ICONS])
+        assertTrue(decodedVersionless.style[Style.MONOCHROME_DRAWER_ICONS])
+    }
+
+    @Test fun monochromeHomeAndDrawerReadApart() {
+        val t = Toml.parse("[icons]\nmonochrome-home = true\nmonochrome-drawer = false\n")
+        val decoded = StyleFile.decode(t)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertTrue(decoded.style[Style.MONOCHROME_HOME_ICONS])
+        assertFalse(decoded.style[Style.MONOCHROME_DRAWER_ICONS])
+    }
+
+    @Test fun swipeDownAcceptsNotifications() {
+        val t = Toml.parse("[gestures]\nswipe-down = \"notifications\"\n")
+        val decoded = StyleFile.decode(t)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals("notifications", decoded.style[Style.SWIPE_DOWN])
     }
 }

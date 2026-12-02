@@ -12,7 +12,8 @@
     <string name="style_background">背景</string>
     <string name="style_terminal">终端</string>
 
-    <string name="style_icons">图标</string>
+    <string name="style_home_icons">主屏图标</string>
+    <string name="style_drawer_icons">抽屉图标</string>
     <string name="style_monochrome">单色</string>
     <string name="style_colored">彩色</string>
     <string name="style_icon_pack">图标包</string>
@@ -138,6 +139,12 @@
     <string name="gestures_swipe_up">上滑</string>
     <string name="gestures_swipe_down">下滑</string>
     <string name="gestures_nothing">无</string>
+    <string name="gestures_notifications">通知栏</string>
+    <string name="gestures_notifications_on">无障碍：已开启</string>
+    <string name="gestures_notifications_off">需要无障碍权限才能下拉通知栏</string>
+    <string name="gestures_notifications_enable">开启</string>
+    <string name="gestures_notifications_settings">设置</string>
+    <string name="gestures_notifications_toast">请在无障碍设置中开启 Omalauncher Extended 以下拉通知栏</string>
     <string name="gestures_has_errors">%1$s（有错误）</string>
     <string name="gestures_missing">%1$s（缺失）</string>
     <string name="gestures_edit">编辑</string>

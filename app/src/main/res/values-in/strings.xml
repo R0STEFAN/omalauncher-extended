@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Omalauncher</string>
+    <string name="app_name">Omalauncher Extended</string>
     <string name="wallpaper_label">Omarchy</string>
     <string name="wallpaper_description">Latar belakang tema Omarchy saat ini. Warna sistem mengikuti tema.</string>
     <string name="activity_linux">Linux</string>
@@ -9,5 +9,6 @@
     <string name="activity_files">File</string>
     <string name="activity_voice">Suara</string>
     <string name="activity_settings">Setelan</string>
-    <string name="notification_listener">Widget Omalauncher</string>
+    <string name="notification_listener">Widget Omalauncher Extended</string>
+    <string name="accessibility_service_description">Memungkinkan usap ke bawah di layar utama untuk membuka panel notifikasi.</string>
 </resources>
