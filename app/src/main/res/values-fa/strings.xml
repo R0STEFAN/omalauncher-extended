@@ -12,5 +12,5 @@
     <string name="activity_settings">تنظیمات</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">ابزارک‌های Omalauncher Extended</string>
-    <string name="accessibility_service_description">امکان باز کردن پنل اعلان‌ها با کشیدن به پایین در صفحه اصلی را فراهم می‌کند.</string>
+    <string name="accessibility_service_description">امکان باز کردن پنل اعلان‌ها و قفل کردن صفحه را با ژست‌های صفحه اصلی فراهم می‌کند.</string>
 </resources>

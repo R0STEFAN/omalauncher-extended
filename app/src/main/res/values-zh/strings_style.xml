@@ -145,6 +145,10 @@
     <string name="gestures_notifications_enable">开启</string>
     <string name="gestures_notifications_settings">设置</string>
     <string name="gestures_notifications_toast">请在无障碍设置中开启 Omalauncher Extended 以下拉通知栏</string>
+    <string name="gestures_double_tap">双击</string>
+    <string name="gestures_lock">锁屏</string>
+    <string name="gestures_lock_off">需要无障碍权限才能锁屏</string>
+    <string name="gestures_lock_toast">请在无障碍设置中开启 Omalauncher Extended 以锁屏</string>
     <string name="gestures_has_errors">%1$s（有错误）</string>
     <string name="gestures_missing">%1$s（缺失）</string>
     <string name="gestures_edit">编辑</string>

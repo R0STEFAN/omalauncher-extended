@@ -175,6 +175,10 @@
     <string name="gestures_notifications_enable">bật</string>
     <string name="gestures_notifications_settings">cài đặt</string>
     <string name="gestures_notifications_toast">hãy bật Omalauncher Extended trong Trợ năng để kéo thanh thông báo</string>
+    <string name="gestures_double_tap">chạm hai lần</string>
+    <string name="gestures_lock">khóa màn hình</string>
+    <string name="gestures_lock_off">cần quyền trợ năng để khóa màn hình</string>
+    <string name="gestures_lock_toast">hãy bật Omalauncher Extended trong Trợ năng để khóa màn hình</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (có lỗi)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

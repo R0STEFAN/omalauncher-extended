@@ -12,5 +12,5 @@
     <string name="activity_settings">Cài đặt</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Tiện ích Omalauncher Extended</string>
-    <string name="accessibility_service_description">Cho phép vuốt xuống trên màn hình chính để kéo thanh thông báo.</string>
+    <string name="accessibility_service_description">Cho phép các cử chỉ trên màn hình chính kéo thanh thông báo và khóa màn hình.</string>
 </resources>

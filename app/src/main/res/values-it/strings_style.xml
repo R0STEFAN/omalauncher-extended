@@ -149,6 +149,10 @@
     <string name="gestures_notifications_enable">attiva</string>
     <string name="gestures_notifications_settings">impostazioni</string>
     <string name="gestures_notifications_toast">attiva Omalauncher Extended in Accessibilità per aprire le notifiche</string>
+    <string name="gestures_double_tap">doppio tocco</string>
+    <string name="gestures_lock">blocca schermo</string>
+    <string name="gestures_lock_off">serve l\'accesso all\'accessibilità per bloccare lo schermo</string>
+    <string name="gestures_lock_toast">attiva Omalauncher Extended in Accessibilità per bloccare lo schermo</string>
     <string name="gestures_has_errors">%1$s (ha errori)</string>
     <string name="gestures_missing">%1$s (manca)</string>
     <string name="gestures_edit">modifica</string>

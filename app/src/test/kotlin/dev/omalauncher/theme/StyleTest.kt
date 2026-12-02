@@ -224,4 +224,11 @@ class StyleTest {
         assertEquals(emptyList<String>(), decoded.problems)
         assertEquals("notifications", decoded.style[Style.SWIPE_DOWN])
     }
+
+    @Test fun doubleTapAcceptsLock() {
+        val t = Toml.parse("[gestures]\ndouble-tap = \"lock\"\n")
+        val decoded = StyleFile.decode(t)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals("lock", decoded.style[Style.DOUBLE_TAP])
+    }
 }

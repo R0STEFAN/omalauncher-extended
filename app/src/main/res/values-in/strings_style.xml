@@ -145,6 +145,10 @@
     <string name="gestures_notifications_enable">aktifkan</string>
     <string name="gestures_notifications_settings">setelan</string>
     <string name="gestures_notifications_toast">aktifkan Omalauncher Extended di Aksesibilitas untuk membuka notifikasi</string>
+    <string name="gestures_double_tap">ketuk dua kali</string>
+    <string name="gestures_lock">kunci layar</string>
+    <string name="gestures_lock_off">perlu akses aksesibilitas untuk mengunci layar</string>
+    <string name="gestures_lock_toast">aktifkan Omalauncher Extended di Aksesibilitas untuk mengunci layar</string>
     <string name="gestures_has_errors">%1$s (ada error)</string>
     <string name="gestures_missing">%1$s (hilang)</string>
     <string name="gestures_edit">edit</string>

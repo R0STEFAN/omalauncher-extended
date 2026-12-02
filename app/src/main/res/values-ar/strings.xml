@@ -12,5 +12,5 @@
     <string name="activity_settings">الإعدادات</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">أدوات Omalauncher Extended</string>
-    <string name="accessibility_service_description">يتيح السحب لأسفل على الشاشة الرئيسية لفتح لوحة الإشعارات.</string>
+    <string name="accessibility_service_description">يتيح لإيماءات الشاشة الرئيسية فتح لوحة الإشعارات وقفل الشاشة.</string>
 </resources>

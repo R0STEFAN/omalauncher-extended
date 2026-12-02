@@ -67,6 +67,10 @@ class Gestures(
         get() = LauncherStyle.style[Style.SWIPE_DOWN]
         set(choice) = style.update { it.with(Style.SWIPE_DOWN, choice) }
 
+    var doubleTap: String
+        get() = LauncherStyle.style[Style.DOUBLE_TAP]
+        set(choice) = style.update { it.with(Style.DOUBLE_TAP, choice) }
+
     init {
         // Launchers before style.toml kept swipe up in preferences; moved over once, and left there for a downgrade.
         val prefs = LauncherData.prefs(context)
@@ -79,6 +83,7 @@ class Gestures(
     companion object {
         const val NONE = "none"
         const val NOTIFICATIONS = "notifications"
+        const val LOCK = "lock"
         private const val OLD_SWIPE_UP = "gesture_swipe_up"
         private const val MOVED = "gestures_in_style"
     }
@@ -90,6 +95,7 @@ internal fun Runtime.gestureLabel(choice: String) =
     when (choice) {
         Gestures.NONE -> gestures.context.getString(R.string.gestures_nothing)
         Gestures.NOTIFICATIONS -> gestures.context.getString(R.string.gestures_notifications)
+        Gestures.LOCK -> gestures.context.getString(R.string.gestures_lock)
         else -> widgets.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
     }
 
@@ -247,6 +253,7 @@ fun GesturesScreen(
     val panels = runtime.widgets.panels().map { it.file.name to if (it.program == null) stringResource(R.string.gestures_has_errors, it.name) else it.name }
     val nothing = Gestures.NONE to stringResource(R.string.gestures_nothing)
     val notifications = Gestures.NOTIFICATIONS to stringResource(R.string.gestures_notifications)
+    val lock = Gestures.LOCK to stringResource(R.string.gestures_lock)
     var accessibilityOn by remember { mutableStateOf(ShadeAccessibilityService.isEnabled(gestures.context)) }
     LifecycleResumeEffect(Unit) {
         accessibilityOn = ShadeAccessibilityService.isEnabled(gestures.context)
@@ -258,9 +265,14 @@ fun GesturesScreen(
         Spacer(Modifier.height(8.dp))
         GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing, notifications) + panels, gestures.swipeDown) { gestures.swipeDown = it }
         if (gestures.swipeDown == Gestures.NOTIFICATIONS) {
-            NotificationShadeRow(accessibilityOn) { ShadeAccessibilityService.openSettings(gestures.context) }
+            AccessibilityRow(accessibilityOn, R.string.gestures_notifications_off) { ShadeAccessibilityService.openSettings(gestures.context) }
         } else {
             EditPanel(runtime, gestures.swipeDown, onAgent)
+        }
+        Spacer(Modifier.height(8.dp))
+        GestureRow(stringResource(R.string.gestures_double_tap), listOf(nothing, lock), gestures.doubleTap) { gestures.doubleTap = it }
+        if (gestures.doubleTap == Gestures.LOCK && (gestures.swipeDown != Gestures.NOTIFICATIONS || !accessibilityOn)) {
+            AccessibilityRow(accessibilityOn, R.string.gestures_lock_off) { ShadeAccessibilityService.openSettings(gestures.context) }
         }
         BasicText(
             stringResource(R.string.gestures_hint),
@@ -271,8 +283,9 @@ fun GesturesScreen(
 }
 
 @Composable
-private fun NotificationShadeRow(
+private fun AccessibilityRow(
     enabled: Boolean,
+    offText: Int,
     onOpenSettings: () -> Unit,
 ) {
     ActionsRow(
@@ -286,7 +299,7 @@ private fun NotificationShadeRow(
         },
     ) {
         BasicText(
-            stringResource(if (enabled) R.string.gestures_notifications_on else R.string.gestures_notifications_off),
+            stringResource(if (enabled) R.string.gestures_notifications_on else offText),
             style = Mono.copy(color = if (enabled) Palette.green else Palette.muted, fontSize = TextSize.Small),
         )
     }

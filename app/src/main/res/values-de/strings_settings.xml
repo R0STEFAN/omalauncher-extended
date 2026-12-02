@@ -73,7 +73,7 @@
     <string name="permissions_notification_access">benachrichtigungszugriff</string>
     <string name="permissions_notification_access_uses">benachrichtigungspunkte, was gerade läuft und bitte nicht stören für widgets</string>
     <string name="permissions_accessibility">bedienungshilfen</string>
-    <string name="permissions_accessibility_uses">benachrichtigungsleiste per wisch nach unten öffnen</string>
+    <string name="permissions_accessibility_uses">benachrichtigungsleiste öffnen und bildschirm per geste sperren</string>
 
     <string name="settings_android">android-einstellungen</string>
     <string name="settings_android_subtitle">die systemeinstellungen des smartphones</string>

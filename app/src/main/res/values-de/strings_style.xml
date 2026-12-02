@@ -147,6 +147,10 @@
     <string name="gestures_notifications_enable">aktivieren</string>
     <string name="gestures_notifications_settings">einstellungen</string>
     <string name="gestures_notifications_toast">aktiviere Omalauncher Extended in den Bedienungshilfen, um die benachrichtigungsleiste zu öffnen</string>
+    <string name="gestures_double_tap">doppeltippen</string>
+    <string name="gestures_lock">bildschirm sperren</string>
+    <string name="gestures_lock_off">braucht zugriff auf bedienungshilfen, um den bildschirm zu sperren</string>
+    <string name="gestures_lock_toast">aktiviere Omalauncher Extended in den Bedienungshilfen, um den bildschirm zu sperren</string>
     <string name="gestures_has_errors">%1$s (hat fehler)</string>
     <string name="gestures_missing">%1$s (fehlt)</string>
     <string name="gestures_edit">bearbeiten</string>

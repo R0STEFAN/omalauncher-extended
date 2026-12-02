@@ -70,7 +70,7 @@
     <string name="permissions_notification_access">accès aux notifications</string>
     <string name="permissions_notification_access_uses">pastilles de notification, lecture en cours et ne pas déranger pour les widgets</string>
     <string name="permissions_accessibility">accessibilité</string>
-    <string name="permissions_accessibility_uses">ouvrir le panneau des notifications en glissant vers le bas</string>
+    <string name="permissions_accessibility_uses">ouvrir les notifications et verrouiller l\'écran par gestes</string>
 
     <string name="settings_android">paramètres android</string>
     <string name="settings_android_subtitle">les paramètres système du téléphone</string>

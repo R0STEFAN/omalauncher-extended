@@ -79,7 +79,7 @@
     <string name="permissions_notification_access">notification access</string>
     <string name="permissions_notification_access_uses">notification dots, what\'s playing and do not disturb for widgets</string>
     <string name="permissions_accessibility">accessibility</string>
-    <string name="permissions_accessibility_uses">pulling down the notification shade with swipe down</string>
+    <string name="permissions_accessibility_uses">pulling down the notification shade and locking the screen with gestures</string>
 
     <string name="settings_android">android settings</string>
     <string name="settings_android_subtitle">the phone\'s system settings</string>

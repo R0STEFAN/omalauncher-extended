@@ -77,7 +77,7 @@
     <string name="permissions_notification_access">quyền truy cập thông báo</string>
     <string name="permissions_notification_access_uses">dấu chấm thông báo, nội dung đang phát và không làm phiền cho tiện ích</string>
     <string name="permissions_accessibility">trợ năng</string>
-    <string name="permissions_accessibility_uses">kéo thanh thông báo xuống bằng cách vuốt xuống</string>
+    <string name="permissions_accessibility_uses">kéo thanh thông báo xuống và khóa màn hình bằng cử chỉ</string>
 
     <string name="settings_android">cài đặt android</string>
     <string name="settings_android_subtitle">cài đặt hệ thống của điện thoại</string>

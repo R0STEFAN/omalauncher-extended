@@ -10,5 +10,5 @@
     <string name="activity_voice">语音</string>
     <string name="activity_settings">设置</string>
     <string name="notification_listener">Omalauncher Extended 小组件</string>
-    <string name="accessibility_service_description">允许在主屏幕向下滑动以展开通知栏。</string>
+    <string name="accessibility_service_description">允许通过主屏幕手势展开通知栏和锁屏。</string>
 </resources>

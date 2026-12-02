@@ -185,6 +185,10 @@
     <string name="gestures_notifications_enable">تفعيل</string>
     <string name="gestures_notifications_settings">الإعدادات</string>
     <string name="gestures_notifications_toast">فعّل Omalauncher Extended في إمكانية الوصول لفتح لوحة الإشعارات</string>
+    <string name="gestures_double_tap">نقر مزدوج</string>
+    <string name="gestures_lock">قفل الشاشة</string>
+    <string name="gestures_lock_off">يتطلب إذن إمكانية الوصول لقفل الشاشة</string>
+    <string name="gestures_lock_toast">فعّل Omalauncher Extended في إمكانية الوصول لقفل الشاشة</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">⁨%1$s⁩ (توجد أخطاء)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

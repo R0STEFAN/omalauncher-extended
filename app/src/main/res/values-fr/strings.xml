@@ -10,5 +10,5 @@
     <string name="activity_voice">Voix</string>
     <string name="activity_settings">Paramètres</string>
     <string name="notification_listener">Widgets Omalauncher Extended</string>
-    <string name="accessibility_service_description">Permet d\'ouvrir le panneau des notifications en glissant vers le bas sur l\'écran d\'accueil.</string>
+    <string name="accessibility_service_description">Permet aux gestes sur l\'écran d\'accueil d\'ouvrir le panneau des notifications et de verrouiller l\'écran.</string>
 </resources>

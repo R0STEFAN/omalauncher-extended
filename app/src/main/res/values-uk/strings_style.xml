@@ -151,6 +151,10 @@
     <string name="gestures_notifications_enable">увімкнути</string>
     <string name="gestures_notifications_settings">налаштування</string>
     <string name="gestures_notifications_toast">увімкніть Omalauncher Extended у спеціальних можливостях, щоб опускати шторку сповіщень</string>
+    <string name="gestures_double_tap">подвійний тап</string>
+    <string name="gestures_lock">блокування екрана</string>
+    <string name="gestures_lock_off">потрібен доступ до спеціальних можливостей, щоб блокувати екран</string>
+    <string name="gestures_lock_toast">увімкніть Omalauncher Extended у спеціальних можливостях, щоб блокувати екран</string>
     <string name="gestures_has_errors">%1$s (з помилками)</string>
     <string name="gestures_missing">%1$s (немає файлу)</string>
     <string name="gestures_edit">змінити</string>

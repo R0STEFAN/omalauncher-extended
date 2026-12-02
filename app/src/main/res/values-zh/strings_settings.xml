@@ -68,7 +68,7 @@
     <string name="permissions_notification_access">通知使用权</string>
     <string name="permissions_notification_access_uses">通知圆点，以及小组件用的正在播放内容和勿扰模式</string>
     <string name="permissions_accessibility">无障碍</string>
-    <string name="permissions_accessibility_uses">下滑手势展开通知栏</string>
+    <string name="permissions_accessibility_uses">通过手势展开通知栏和锁屏</string>
 
     <string name="settings_android">android 设置</string>
     <string name="settings_android_subtitle">手机的系统设置</string>

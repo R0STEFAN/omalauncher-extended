@@ -13,5 +13,5 @@
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Omalauncher Extended widgets</string>
     <string name="accessibility_service_label" translatable="false">Omalauncher Extended</string>
-    <string name="accessibility_service_description">Lets swipe down on the home screen pull down the notification shade.</string>
+    <string name="accessibility_service_description">Lets gestures on the home screen pull down the notification shade and lock the screen.</string>
 </resources>

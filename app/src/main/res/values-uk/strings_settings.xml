@@ -71,7 +71,7 @@
     <string name="permissions_notification_access">доступ до сповіщень</string>
     <string name="permissions_notification_access_uses">значки сповіщень, що грає, і режим «не турбувати» для віджетів</string>
     <string name="permissions_accessibility">спеціальні можливості</string>
-    <string name="permissions_accessibility_uses">опускання шторки сповіщень свайпом униз</string>
+    <string name="permissions_accessibility_uses">опускання шторки сповіщень і блокування екрана жестами</string>
 
     <string name="settings_android">налаштування android</string>
     <string name="settings_android_subtitle">системні налаштування телефона</string>

@@ -697,9 +697,18 @@ class Runtime(
         InstantActivity.startInstantly(context, EditorActivity.intent(context, path, done))
     }
 
-    fun expandNotifications(): Boolean {
-        if (ShadeAccessibilityService.expandNotifications()) return true
-        Toast.makeText(context, context.getString(R.string.gestures_notifications_toast), Toast.LENGTH_LONG).show()
+    fun expandNotifications(): Boolean =
+        performAccessibilityAction(R.string.gestures_notifications_toast, ShadeAccessibilityService::expandNotifications)
+
+    fun lockScreen(): Boolean =
+        performAccessibilityAction(R.string.gestures_lock_toast, ShadeAccessibilityService::lockScreen)
+
+    private fun performAccessibilityAction(
+        toastRes: Int,
+        action: () -> Boolean,
+    ): Boolean {
+        if (action()) return true
+        Toast.makeText(context, context.getString(toastRes), Toast.LENGTH_LONG).show()
         ShadeAccessibilityService.openSettings(context)
         return false
     }

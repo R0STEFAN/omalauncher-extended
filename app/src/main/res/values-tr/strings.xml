@@ -10,5 +10,5 @@
     <string name="activity_voice">Ses</string>
     <string name="activity_settings">Ayarlar</string>
     <string name="notification_listener">Omalauncher Extended widget’ları</string>
-    <string name="accessibility_service_description">Ana ekranda aşağı kaydırarak bildirim panelini açmayı sağlar.</string>
+    <string name="accessibility_service_description">Ana ekrandaki hareketlerle bildirim panelini açmayı ve ekranı kilitlemeyi sağlar.</string>
 </resources>

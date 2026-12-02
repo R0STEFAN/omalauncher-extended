@@ -68,7 +68,7 @@
     <string name="permissions_notification_access">通知へのアクセス</string>
     <string name="permissions_notification_access_uses">ウィジェット用の通知ドット、再生中の曲、サイレントモード</string>
     <string name="permissions_accessibility">ユーザー補助</string>
-    <string name="permissions_accessibility_uses">下スワイプで通知シェードを開く</string>
+    <string name="permissions_accessibility_uses">ジェスチャーで通知シェードを開き画面をロックする</string>
 
     <string name="settings_android">android の設定</string>
     <string name="settings_android_subtitle">スマートフォンのシステム設定</string>

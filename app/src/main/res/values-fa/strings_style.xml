@@ -177,6 +177,10 @@
     <string name="gestures_notifications_enable">روشن کردن</string>
     <string name="gestures_notifications_settings">تنظیمات</string>
     <string name="gestures_notifications_toast">برای باز کردن پنل اعلان‌ها، Omalauncher Extended را در دسترس‌پذیری روشن کنید</string>
+    <string name="gestures_double_tap">ضربه دوگانه</string>
+    <string name="gestures_lock">قفل صفحه</string>
+    <string name="gestures_lock_off">برای قفل کردن صفحه به دسترسی دسترس‌پذیری نیاز است</string>
+    <string name="gestures_lock_toast">برای قفل کردن صفحه، Omalauncher Extended را در دسترس‌پذیری روشن کنید</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">⁨%1$s⁩ (خطا دارد)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

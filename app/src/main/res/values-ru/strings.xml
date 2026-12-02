@@ -10,5 +10,5 @@
     <string name="activity_voice">Голос</string>
     <string name="activity_settings">Настройки</string>
     <string name="notification_listener">Виджеты Omalauncher Extended</string>
-    <string name="accessibility_service_description">Позволяет открывать шторку уведомлений свайпом вниз на главном экране.</string>
+    <string name="accessibility_service_description">Позволяет жестам на главном экране открывать шторку уведомлений и блокировать экран.</string>
 </resources>

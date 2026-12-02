@@ -180,6 +180,10 @@
     <string name="gestures_notifications_enable">enable</string>
     <string name="gestures_notifications_settings">settings</string>
     <string name="gestures_notifications_toast">enable Omalauncher Extended in Accessibility to pull down the notification shade</string>
+    <string name="gestures_double_tap">double tap</string>
+    <string name="gestures_lock">lock screen</string>
+    <string name="gestures_lock_off">needs accessibility access to lock the screen</string>
+    <string name="gestures_lock_toast">enable Omalauncher Extended in Accessibility to lock the screen</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (has errors)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

@@ -10,5 +10,5 @@
     <string name="activity_voice">Suara</string>
     <string name="activity_settings">Setelan</string>
     <string name="notification_listener">Widget Omalauncher Extended</string>
-    <string name="accessibility_service_description">Memungkinkan usap ke bawah di layar utama untuk membuka panel notifikasi.</string>
+    <string name="accessibility_service_description">Memungkinkan gestur di layar utama untuk menarik panel notifikasi dan mengunci layar.</string>
 </resources>

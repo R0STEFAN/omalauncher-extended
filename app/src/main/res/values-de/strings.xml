@@ -10,5 +10,5 @@
     <string name="activity_voice">Sprechen</string>
     <string name="activity_settings">Einstellungen</string>
     <string name="notification_listener">Omalauncher-Extended-Widgets</string>
-    <string name="accessibility_service_description">Ermöglicht es, mit einem Wisch nach unten auf dem Startbildschirm die Benachrichtigungsleiste zu öffnen.</string>
+    <string name="accessibility_service_description">Ermöglicht es Gesten auf dem Startbildschirm, die Benachrichtigungsleiste zu öffnen und den Bildschirm zu sperren.</string>
 </resources>

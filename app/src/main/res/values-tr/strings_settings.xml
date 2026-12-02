@@ -69,7 +69,7 @@
     <string name="permissions_notification_access">bildirim erişimi</string>
     <string name="permissions_notification_access_uses">widget’lar için bildirim noktaları, çalan içerik ve rahatsız etmeyin</string>
     <string name="permissions_accessibility">erişilebilirlik</string>
-    <string name="permissions_accessibility_uses">aşağı kaydırarak bildirim panelini açma</string>
+    <string name="permissions_accessibility_uses">hareketlerle bildirim panelini açma ve ekranı kilitleme</string>
 
     <string name="settings_android">android ayarları</string>
     <string name="settings_android_subtitle">telefonun sistem ayarları</string>
