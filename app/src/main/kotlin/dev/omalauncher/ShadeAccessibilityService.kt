@@ -40,7 +40,7 @@ class ShadeAccessibilityService : AccessibilityService() {
                 .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
                 .any {
                     val info = it.resolveInfo?.serviceInfo
-                    info?.packageName == context.packageName && info.name == serviceName
+                    info?.packageName == context.packageName && info?.name == serviceName
                 }
         }
 
