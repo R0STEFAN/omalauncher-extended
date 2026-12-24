@@ -17,7 +17,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import dev.omalauncher.Runtime
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 
 class LauncherState {
     val drawer = Animatable(0f)
@@ -25,6 +25,8 @@ class LauncherState {
     var onSettings: (SettingsPage, Int) -> Unit = { _, _ -> }
 
     fun show(page: SettingsPage = SettingsPage.Settings) = onSettings(page, currentPage)
+
+    var uninstalling by mutableStateOf<Pair<dev.omalauncher.linux.LinuxApp, dev.omalauncher.linux.AppRemoval>?>(null)
 
     var sharing by mutableStateOf<dev.omalauncher.widgets.WidgetSpec?>(null)
 
@@ -57,18 +59,18 @@ class LauncherState {
 
     var barShift by mutableStateOf<() -> Float>({ 0f })
 
+    var homeMoving by mutableStateOf<() -> Boolean>({ false })
+
     var statusBarAway by mutableStateOf(false)
 
     val fullScreen: Boolean
         get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && shared == null && sharing == null
 
-    var currentPage by mutableStateOf(1)
+    var currentPage by mutableIntStateOf(1)
 
     var query by mutableStateOf("")
 
     var promptRequest by mutableStateOf<PromptRequest?>(null)
-
-    var drawerKeyboard by mutableStateOf(false)
 
     var requestedPage by mutableStateOf<Int?>(null)
 
@@ -90,20 +92,13 @@ class LauncherState {
     ) = composeScope?.launch { drawer.animateTo(target, spring(stiffness = stiffness)) }
         ?: scope.launch { drawer.snapTo(target) }
 
-    fun open(keyboard: Boolean = false) {
-        drawerKeyboard = keyboard
-        animate(1f, Spring.StiffnessMediumLow)
-    }
+    fun open() = animate(1f, Spring.StiffnessMediumLow)
 
-    fun close() {
-        drawerKeyboard = false
-        animate(0f, Spring.StiffnessMedium)
-    }
+    fun close() = animate(0f, Spring.StiffnessMedium)
 
     /** Compose animations pause while the launcher is in the background, and could leave an invisible drawer catching touches. */
     fun closeNow() =
         scope.launch {
-            drawerKeyboard = false
             drawer.snapTo(0f)
             if (pulled != null && pull.targetValue > 0.5f) {
                 pull.snapTo(1f)

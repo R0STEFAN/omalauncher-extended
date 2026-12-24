@@ -7,12 +7,11 @@
     <string name="style_home_screen">màn hình chính</string>
     <string name="style_widgets">tiện ích</string>
     <string name="style_screens">màn hình</string>
-    <string name="style_keybar">thanh phím</string>
+    <string name="style_keybar">thanh phím terminal</string>
     <string name="style_system_bars">thanh hệ thống</string>
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">launcher và tiện ích</string>
     <string name="style_theme">chủ đề</string>
-    <string name="style_background">hình nền</string>
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -22,7 +21,7 @@
     <string name="style_colored">có màu</string>
     <string name="style_icon_pack">gói biểu tượng</string>
     <string name="style_icon_pack_none">không</string>
-    <string name="style_home_apps">ứng dụng chính</string>
+    <string name="style_home_apps">ứng dụng màn hình chính</string>
     <string name="style_boxed">có khung</string>
     <string name="style_icon_only">chỉ biểu tượng</string>
     <string name="style_recent_apps">ứng dụng gần đây</string>
@@ -41,7 +40,7 @@
     <string name="style_cover_turned">xoay ngang</string>
     <!-- A foldable's inner screen unfolded: a home of its own there, or the pages as on the phone. -->
     <string name="style_unfolded">khi mở ra</string>
-    <string name="style_unfolded_own">màn hình riêng</string>
+    <string name="style_unfolded_own">màn hình chính riêng</string>
     <string name="style_unfolded_pages">trang</string>
     <string name="style_unfolded_columns">cột khi mở ra</string>
     <string name="style_corners">góc</string>
@@ -123,7 +122,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ hình ảnh</string>
-    <string name="style_wallpaper_active">✓ hình nền android và màu hệ thống theo chủ đề (màu hệ thống cập nhật sau khi màn hình tắt)</string>
     <string name="style_wallpaper_use">dùng làm hình nền android + màu hệ thống</string>
     <string name="style_remove_background_title">gỡ hình nền?</string>
 
@@ -167,34 +165,37 @@
     <string name="gestures_title">cử chỉ</string>
     <string name="gestures_swipe_up">vuốt lên</string>
     <string name="gestures_swipe_down">vuốt xuống</string>
+    <string name="gestures_double_tap">chạm hai lần</string>
+    <string name="gestures_lock">khóa màn hình</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">không có gì</string>
     <string name="gestures_notifications">thanh thông báo</string>
     <string name="gestures_notifications_on">trợ năng: đã bật</string>
     <string name="gestures_notifications_off">cần quyền trợ năng để kéo thanh thông báo xuống</string>
-    <string name="gestures_notifications_enable">bật</string>
-    <string name="gestures_notifications_settings">cài đặt</string>
     <string name="gestures_notifications_toast">hãy bật Omalauncher Extended trong Trợ năng để kéo thanh thông báo</string>
-    <string name="gestures_double_tap">chạm hai lần</string>
-    <string name="gestures_lock">khóa màn hình</string>
     <string name="gestures_lock_off">cần quyền trợ năng để khóa màn hình</string>
-    <string name="gestures_lock_toast">hãy bật Omalauncher Extended trong Trợ năng để khóa màn hình</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (có lỗi)</string>
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s (không tìm thấy)</string>
     <string name="gestures_edit">chỉnh sửa</string>
+    <string name="gestures_lock_allow">bật</string>
+    <string name="gestures_lock_settings">cài đặt</string>
+    <string name="gestures_lock_on">khóa màn hình đang bật</string>
+    <string name="gestures_lock_why">android chỉ cho launcher khóa màn hình qua một dịch vụ hỗ trợ tiếp cận. dịch vụ của omalauncher cũng cho tác nhân trong linux dùng màn hình. hãy bật nó trong danh sách sẽ mở ra</string>
+    <string name="gestures_lock_restricted">nếu android báo đây là chế độ cài đặt bị hạn chế: thông tin ứng dụng › ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi bật nó</string>
     <string name="gestures_hint">bảng là các tệp owl, kể cả danh sách ứng dụng: chỉnh sửa chúng như tiện ích, hoặc tạo bảng mới cùng tác nhân từ menu của màn hình chính. khi vuốt lên không mở gì, chạm vào thanh vẫn mở danh sách ứng dụng</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">danh sách ứng dụng mặc định</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
     <string name="gestures_drawer_shows">danh sách ứng dụng hiện %1$s</string>
     <string name="gestures_swipe_down_nothing">vuốt xuống không mở gì</string>
+    <string name="gestures_double_tap_nothing">chạm hai lần không làm gì</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">%1$s cho đến khi sửa xong: %2$s</string>
     <!-- %1$s is the widget language's error, in English. -->
-    <string name="gestures_keybar_until_fixed">thanh phím dùng bản mặc định cho đến khi sửa xong: %1$s</string>
-    <string name="gestures_strip_until_fixed">dải ứng dụng gần đây dùng bản mặc định cho đến khi sửa xong: %1$s</string>
+    <string name="gestures_keybar_until_fixed">thanh phím terminal dùng bản mặc định cho đến khi sửa xong: %1$s</string>
+    <string name="gestures_strip_until_fixed">dải ứng dụng dùng bản mặc định cho đến khi sửa xong: %1$s</string>
 
     <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
     <string name="agents_title">tác nhân lập trình</string>
@@ -203,4 +204,26 @@
     <string name="agents_remove">gỡ</string>
     <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
     <string name="agents_install">cài đặt</string>
+    <string name="style_parallax">hiệu ứng thị sai hình nền</string>
+    <string name="gestures_store">thêm bảng trong cửa hàng</string>
+    <string name="style_app_animation">hiệu ứng mở ứng dụng</string>
+    <string name="gestures_share">chia sẻ</string>
+    <string name="gestures_app_drawer">danh sách ứng dụng</string>
+    <string name="style_terminal_splash">hiệu ứng khởi động</string>
+    <string name="style_page_turn">lật trang</string>
+    <string name="style_page_turn_flat">phẳng</string>
+    <string name="style_page_turn_curl">uốn cong</string>
+    <string name="style_screens_frame">khung</string>
+    <string name="style_screens_wrap">toàn màn hình</string>
+    <string name="style_screens_inset">có lề</string>
+    <string name="style_wallpaper_animated">động</string>
+    <string name="style_wallpaper">hình nền</string>
+    <string name="style_wallpaper_lock">màn hình khóa</string>
+    <string name="style_wallpaper_like_home">giống màn hình chính</string>
+    <string name="style_wallpaper_image">hình ảnh</string>
+    <string name="style_wallpaper_lock_use">hiện trên màn hình khóa</string>
+    <string name="style_launcher_icons">biểu tượng launcher</string>
+    <string name="style_icons_smooth">mịn</string>
+    <string name="style_icons_pixel">pixel</string>
+    <string name="style_wallpaper_store">xem thêm trong cửa hàng</string>
 </resources>

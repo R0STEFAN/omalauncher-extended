@@ -42,7 +42,7 @@
     <string name="home_retry">riprova</string>
     <string name="home_fix_with_agent">correggi con l’agente</string>
     <string name="home_widget_needs_linux">richiede Linux</string>
-    <string name="home_widget_needs_linux_text">esegue comandi nell’Arch Linux opzionale</string>
+    <string name="home_widget_needs_linux_text">esegue comandi in Arch Linux (facoltativo)</string>
     <string name="home_widget_linux_stopped">Linux è fermo</string>
     <string name="home_start_linux">avvia</string>
 
@@ -73,4 +73,7 @@
     <string name="home_news_hours">ore</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
+    <string name="home_clear_text">cancella</string>
+    <string name="home_create_wallpaper">sfondo</string>
+    <string name="home_back_to_voice">torna alla voce</string>
 </resources>

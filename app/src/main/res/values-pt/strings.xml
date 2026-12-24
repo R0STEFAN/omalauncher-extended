@@ -10,5 +10,4 @@
     <string name="activity_voice">Voz</string>
     <string name="activity_settings">Configurações</string>
     <string name="notification_listener">Widgets do Omalauncher Extended</string>
-    <string name="accessibility_service_description">Permite que gestos na tela inicial abram a barra de notificações e bloqueiem a tela.</string>
 </resources>

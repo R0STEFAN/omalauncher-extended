@@ -1,11 +1,11 @@
 package dev.omalauncher
 
+import androidx.annotation.MainThread
 import android.app.ActivityManager
 import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.content.Intent
-import android.net.Uri
 import android.util.Log
 import android.view.KeyEvent
 import android.widget.Toast
@@ -17,21 +17,31 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
+import androidx.core.content.edit
+import androidx.core.net.toUri
+import android.widget.Toast
 import dev.omalauncher.linux.AGENTS
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.AgentStore
+import dev.omalauncher.linux.AppRemoval
 import dev.omalauncher.linux.AudioBridge
 import dev.omalauncher.linux.Bootstrap
 import dev.omalauncher.linux.EDIT_COMMAND
 import dev.omalauncher.linux.FILES_COMMAND
+import dev.omalauncher.linux.OMATERMINAL_COMMAND
 import dev.omalauncher.linux.TERMINAL_COMMAND
 import dev.omalauncher.linux.VOICE_COMMAND
 import dev.omalauncher.linux.Gpu
 import dev.omalauncher.linux.LinuxApp
+import dev.omalauncher.linux.LinuxAppList
 import dev.omalauncher.linux.LinuxDns
 import dev.omalauncher.linux.LinuxState
+import dev.omalauncher.linux.MissingApp
+import dev.omalauncher.linux.MissingApps
 import dev.omalauncher.linux.OpenBridge
 import dev.omalauncher.linux.PhoneBridge
+import dev.omalauncher.linux.ScreenCommands
+import dev.omalauncher.system.ScreenApps
 import dev.omalauncher.linux.ComputerLink
 import dev.omalauncher.linux.DeviceSync
 import dev.omalauncher.linux.Pacman
@@ -49,25 +59,30 @@ import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.StyleStore
 import dev.omalauncher.theme.ThemeStore
+import dev.omalauncher.theme.WallpaperFile
+import dev.omalauncher.theme.wallpaperProblems
 import dev.omalauncher.ui.home.Gestures
 import dev.omalauncher.ui.KeyboardBridge
-import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.voice.Speaker
 import dev.omalauncher.voice.VoiceSession
 import dev.omalauncher.ui.home.TerminalTiles
+import dev.omalauncher.ui.terminal.FontFilesCache
 import dev.omalauncher.ui.terminal.TerminalWindows
 import dev.omalauncher.terminal.TerminalLibrary
 import dev.omalauncher.ui.WindowManager
-import dev.omalauncher.ui.bitmapMask
-import dev.omalauncher.ui.Palette
-import dev.omalauncher.ui.decodeImageIcon
-import dev.omalauncher.ui.decodeSvgIcon
+import dev.omalauncher.ui.STORE_BAG_SVG
+import dev.omalauncher.graphics.bitmapMask
+import dev.omalauncher.theme.Palette
+import dev.omalauncher.graphics.decodeImageIcon
+import dev.omalauncher.graphics.decodeSvgIcon
+import dev.omalauncher.ui.storeSvg
 import dev.omalauncher.upgrade.Provisioner
 import dev.omalauncher.wayland.AndroidClipboard
 import dev.omalauncher.wayland.GuestImages
 import dev.omalauncher.wayland.OutputInfo
 import dev.omalauncher.wayland.WaylandServer
 import dev.omalauncher.wayland.XdgToplevel
+import dev.omalauncher.widgets.render.ShaderGuard
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.WidgetSpec
@@ -75,6 +90,7 @@ import dev.omalauncher.widgets.app
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
+import dev.omalauncher.widgets.runtime.StepCounter
 import dev.omalauncher.widgets.runtime.PhoneCalendar
 import dev.omalauncher.widgets.runtime.NotificationDots
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -84,7 +100,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -94,9 +112,13 @@ import dev.omalauncher.apps.AndroidAppCatalog
 import dev.omalauncher.apps.AppUsage
 import dev.omalauncher.apps.androidAppKey
 import dev.omalauncher.apps.androidShortcutKey
+import dev.omalauncher.graphics.PixelIcons
+import dev.omalauncher.graphics.pixelTile
 import dev.omalauncher.linux.LinuxAppCatalog
+import dev.omalauncher.backup.Backup
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.storage.PhoneFolders
+import dev.omalauncher.theme.LauncherStyle
 
 class Runtime(
     private val context: Context,
@@ -117,10 +139,21 @@ class Runtime(
     val themes = ThemeStore(context, proot, style, isLinux = { linux }, onConfigChanged = ::syncGuest)
     private val audio = AudioBridge(proot)
     private val sessionBus = SessionBus(proot)
-    private val openBridge = OpenBridge(context, proot, onOpenFiles = ::openFiles, onOpenVoice = ::openVoice, onEdit = ::edit)
+    private val openBridge =
+        OpenBridge(
+            context,
+            proot,
+            onOpenFiles = ::openFiles,
+            onOpenVoice = ::openVoice,
+            onOpenTerminal = { scope.launch { openOmaterminal() } },
+            onEdit = ::edit,
+        )
     val agents = AgentStore(proot, text = { id, arg -> context.getString(id, arg) }, onChanged = ::syncGuest)
     val pacman = Pacman(context, proot)
     val widgets = WidgetEngine(context, proot, this)
+    val missingApps = MissingApps(LinuxAppList(context.filesDir), pacman) { widgets.missing.values.flatten() }
+
+    internal val shaderGuard by lazy { ShaderGuard.of(context) }
 
     val dictation = Dictation(context)
 
@@ -128,10 +161,24 @@ class Runtime(
 
     val calendar = PhoneCalendar(context)
 
+    val steps = StepCounter(context)
+
     val phoneFolders = PhoneFolders(context)
 
+    val backup by lazy { Backup(context, proot, pacman) }
+
     /** `omalauncher` in the guest; `phone` is its old name. */
-    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, { widgets.airpods }, phoneFolders, { computerLink }, { deviceSync }, scope) }
+    val screenApps by lazy { ScreenApps(context) }
+
+    private val screenCommands by lazy {
+        ScreenCommands(ScreenAgent.declared(context), { ScreenAgent.control }, screenApps, save = { path, png ->
+            proot.guestFile(path)?.takeIf { it.parentFile?.isDirectory == true }?.let { file ->
+                runCatching { file.writeBytes(png) }.getOrNull()?.let { proot.guestFs.normalize(path) }
+            }
+        })
+    }
+
+    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, steps, { widgets.airpods }, { widgets.surroundings }, phoneFolders, { computerLink }, { deviceSync }, { screenCommands }, scope) }
 
     /** Computers linked through the Omarchy plugin, over SSH to the guest. */
     val computerLink: ComputerLink by lazy { ComputerLink(context, proot, widgets, themes, scope, { deviceSync.devices.isNotEmpty() }).also { it.onPauseChanged = { deviceSync.pauseChanged() } } }
@@ -164,7 +211,7 @@ class Runtime(
             proot.filesDir,
             LauncherData.GUEST_MANIFEST,
             listOf(
-                { defaultApps(proot.applications) },
+                { defaultApps(proot.applications, omaterminal = TerminalLibrary.available) },
                 { rootFlags(proot.home) },
                 { bundledIcons(context, proot.home) },
                 openBridge::managed,
@@ -183,7 +230,7 @@ class Runtime(
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e(TAG, "background job failed", e) })
 
-    val terminalWindows = TerminalWindows(proot, scope)
+    val terminalWindows = TerminalWindows(proot, scope, FontFilesCache { File(context.cacheDir, "terminal-fonts") })
     private var started = false
     private var prepared = false
 
@@ -204,13 +251,28 @@ class Runtime(
 
     private fun saveStopped(stopped: Boolean) {
         linuxStopped = stopped
-        prefs.edit().putBoolean(LINUX_STOPPED, stopped).apply()
+        prefs.edit { putBoolean(LINUX_STOPPED, stopped) }
+    }
+
+    private suspend fun reportWallpaperProblems() {
+        var known = emptyList<String>()
+        snapshotFlow { Triple(style.style, themes.current, widgets.specs.toList()) to style.errors }
+            .collectLatest { (inputs, errors) ->
+                val (style, theme, specs) = inputs
+                if (theme == null || specs.isEmpty()) return@collectLatest
+                val files = specs.associate { it.file.name to WallpaperFile(it.kind, it.program != null) }
+                val problems = withContext(Dispatchers.IO) { wallpaperProblems(style, theme.name, files) { theme.backgroundNamed(it) != null } }
+                val solved = known - problems.toSet()
+                known = problems
+                if (solved.isNotEmpty()) this.style.solved(solved)
+                (problems - errors.toSet()).forEach(this.style::report)
+            }
     }
 
     init {
         proot.stopped = linuxStopped
         // Saved, so removing Linux later doesn't bring the first-run screen back.
-        if (launcherReady) prefs.edit().putBoolean(SETUP_DONE, true).apply()
+        if (launcherReady) prefs.edit { putBoolean(SETUP_DONE, true) }
         // Android's share sheet lists Linux only while it's installed; ShareInActivity's alias starts off
         scope.launch {
             bootstrap.state.collect { state ->
@@ -232,6 +294,7 @@ class Runtime(
         scope.launch {
             snapshotFlow { style.style[Style.FONT] }.drop(1).collect { launcherFont.apply() }
         }
+        scope.launch { reportWallpaperProblems() }
         androidApps.iconsFirst = {
             usage.recent.take(20).filter { it.startsWith("a:") }.mapTo(HashSet()) { it.substringAfter(':') } + widgets.shortcuts.items.mapNotNull(::androidKeyOf)
         }
@@ -265,6 +328,7 @@ class Runtime(
         val activity =
             when (name) {
                 "Terminal" -> "TerminalWindow"
+                OMATERMINAL_COMMAND -> "OmaterminalWindow"
                 "btop" -> "BtopWindow"
                 else -> agent?.windowAlias ?: "LinuxWindowActivity"
             }
@@ -272,7 +336,7 @@ class Runtime(
             context,
             Intent()
                 .setClassName(context, "dev.omalauncher.$activity")
-                .setData(Uri.parse(uri))
+                .setData(uri.toUri())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK),
         )
     }
@@ -280,6 +344,7 @@ class Runtime(
     fun start() {
         if (started) return
         started = true
+        if (ScreenAgent.declared(context) && !ScreenAgent.enabled(context)) screenApps.forget()
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
@@ -289,7 +354,7 @@ class Runtime(
             widgets.start()
             themes.load()
             style.start()
-            if (launcherReady) scope.launch { themes.ensureRelease() }
+            if (launcherReady) scope.launch { themes.ensureReleaseRetrying() }
             when {
                 !bootstrap.wanted -> bootstrap.run()
                 linuxStopped && bootstrap.installedWhileStopped() -> Unit
@@ -305,9 +370,9 @@ class Runtime(
     }
 
     fun finishWelcome() {
-        prefs.edit().putBoolean(SETUP_DONE, true).apply()
+        prefs.edit { putBoolean(SETUP_DONE, true) }
         launcherReady = true
-        scope.launch { themes.ensureRelease() }
+        scope.launch { themes.ensureReleaseRetrying() }
     }
 
     fun installLinux(agents: List<Agent>) = runLinux { bootstrap.install(agents) }
@@ -515,18 +580,88 @@ class Runtime(
 
     val appsListed get() = androidApps.listed && linuxApps.listed && widgets.allLoaded
 
+    fun installMissing(apps: List<MissingApp>) {
+        scope.launch {
+            missingApps.install(apps)
+            widgets.recheckDependencies()
+            refreshApps()
+        }
+    }
+
     suspend fun refreshApps() {
         if (linux) linuxApps.refresh()
+    }
+
+    fun uninstall(
+        app: LinuxApp,
+        removal: AppRemoval,
+    ) {
+        val sameRemoval = linuxApps.removals.filterValues { it == removal }.keys + app.id
+        scope.launch {
+            val removed =
+                when (removal) {
+                    is AppRemoval.Package -> pacman.remove(removal.name)
+                    is AppRemoval.Program -> withContext(Dispatchers.IO) { removal.file.delete() }
+                    is AppRemoval.Entry -> withContext(Dispatchers.IO) { removal.file.delete() }
+                }
+            refreshApps()
+            if (!removed) {
+                Toast.makeText(context, context.getString(R.string.linux_app_uninstall_failed, app.name), Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            val listed = linuxApps.apps.mapTo(HashSet()) { it.id }
+            for (id in sameRemoval - listed) widgets.shortcuts.removeLinux(id)
+        }
     }
 
     fun shortcutIcon(
         shortcut: Shortcut,
         mono: Boolean,
     ): ImageBitmap? {
+        if (shortcut.isStore) return storeIcon(mono)
         androidKeyOf(shortcut)?.let { return if (mono) androidApps.masks[it] else androidApps.icons[it] }
         shortcut.owl?.let { file -> return widgets.specs.app(file)?.let { owlIcon(it, mono) } }
         val id = shortcut.linux?.id ?: return null
-        return if (mono) linuxApps.masks[id] else linuxApps.icons[id]
+        return linuxApps.icon(id, mono)
+    }
+
+    val storeLabel get() = context.getString(R.string.store_apps_title)
+
+    private data class StoreLook(
+        val accent: Int,
+        val plate: Int,
+        val mark: Int,
+        val pixel: Boolean,
+    )
+
+    private var storeIcons by mutableStateOf<Pair<StoreLook, Pair<ImageBitmap, ImageBitmap>>?>(null)
+
+    private var storeIconsAsked: StoreLook? = null
+
+    @MainThread
+    fun storeIcon(mono: Boolean): ImageBitmap? {
+        val drawn = storeIcons
+        val wanted = StoreLook(Palette.accent.toArgb(), Palette.surface.toArgb(), (Palette.named("bright_magenta") ?: Palette.accent).toArgb(), LauncherStyle.pixelIcons)
+        if (drawn?.first != wanted && storeIconsAsked != wanted) {
+            storeIconsAsked = wanted
+            scope.launch {
+                val icons = withContext(Dispatchers.Default) { drawStoreIcons(wanted) } ?: return@launch
+                if (storeIconsAsked == wanted) storeIcons = wanted to icons
+            }
+        }
+        val icons = drawn?.second ?: return null
+        return if (mono) icons.second else icons.first
+    }
+
+    private fun drawStoreIcons(look: StoreLook): Pair<ImageBitmap, ImageBitmap>? {
+        val size = (52 * context.resources.displayMetrics.density).toInt()
+        if (look.pixel) {
+            val tile = pixelTile(PixelIcons.named(context, "app-store") ?: return null, size, look.plate, mapOf('m' to look.accent, 'k' to look.mark))
+            return tile.asImageBitmap() to bitmapMask(tile).asImageBitmap()
+        }
+        val icon = decodeSvgIcon(storeSvg(look.plate), size, look.accent) ?: return null
+        val bag = decodeSvgIcon(STORE_BAG_SVG, size, look.accent) ?: return null
+        return icon.asImageBitmap() to bitmapMask(bag).asImageBitmap()
     }
 
     private val owlIcons = mutableStateMapOf<Pair<String, Int>, Pair<ImageBitmap, ImageBitmap>>()
@@ -573,7 +708,8 @@ class Runtime(
     }
 
     fun shortcutLabel(shortcut: Shortcut) =
-        androidKeyOf(shortcut)?.let { androidApps.labels[it] }
+        storeLabel.takeIf { shortcut.isStore }
+            ?: androidKeyOf(shortcut)?.let { androidApps.labels[it] }
             ?: shortcut.owl?.let { widgets.specs.app(it)?.name }
             ?: shortcut.label
 
@@ -602,12 +738,13 @@ class Runtime(
         command: String?,
         name: String,
         agent: Agent? = null,
+        builtIn: Boolean = builtInTerminal,
     ) {
         if (!linux) {
             openSettings(SettingsPage.Linux)
             return
         }
-        if (builtInTerminal) {
+        if (builtIn) {
             val runs = agent ?: AGENTS.firstOrNull { it.name == name }
             val window = terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
             openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
@@ -621,19 +758,28 @@ class Runtime(
         launch("foot --app-id=$appId${terminalFont.optionFor(appId, command)}$args")
     }
 
-    private val builtInTerminal get() = style.style[Style.TERMINAL_BUILT_IN] && TerminalLibrary.available
+    val builtInTerminal get() = style.style[Style.TERMINAL_BUILT_IN] && TerminalLibrary.available
+
+    val linuxWindowShown = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    fun opensBuiltInTerminal(app: LinuxApp) =
+        linux && if (app.exec == OMATERMINAL_COMMAND) TerminalLibrary.available else builtInTerminal && (app.terminal || app.exec == TERMINAL_COMMAND)
+
+    private fun openOmaterminal() = terminal(null, OMATERMINAL_COMMAND, builtIn = TerminalLibrary.available)
 
     fun open(shortcut: Shortcut) {
         shortcut.linux?.let { pinned -> launch(linuxApps.apps.firstOrNull { it.id == pinned.id } ?: pinned) }
         shortcut.component?.let { c -> androidApps.pinned(c, shortcut.profile)?.let(androidApps::open) ?: androidApps.open(c, shortcut.profile) }
         shortcut.androidShortcut?.let { androidApps.open(it, shortcut.profile) }
         shortcut.owl?.let(::openOwlApp)
+        if (shortcut.isStore) openAppStore()
     }
 
     fun launch(app: LinuxApp) {
         if (app.exec == FILES_COMMAND) return openFiles()
         if (app.exec == EDIT_COMMAND) return edit()
         if (app.exec == VOICE_COMMAND) return openVoice()
+        if (app.exec == OMATERMINAL_COMMAND) return openOmaterminal()
         if (app.terminal) return terminal(app.exec, app.name)
         if (app.exec == TERMINAL_COMMAND && builtInTerminal) return terminal(null, app.name)
         // Single-instance apps exit on a second launch, showing nothing. Quickshell apps (App Finder) all share the
@@ -667,7 +813,7 @@ class Runtime(
         name: String?,
     ): Agent? = launchedAgents[appId] ?: AGENTS.firstOrNull { it.name == name }
 
-    fun iconNamed(name: String): ImageBitmap? = linuxApps.apps.firstOrNull { it.name == name }?.let { linuxApps.icons[it.id] }
+    fun iconNamed(name: String): ImageBitmap? = linuxApps.apps.firstOrNull { it.name == name }?.let { linuxApps.icon(it.id, mono = false) }
 
     fun openSettings(
         page: SettingsPage = SettingsPage.Settings,
@@ -676,12 +822,18 @@ class Runtime(
         InstantActivity.startInstantly(context, SettingsActivity.intent(context, page, homePage))
     }
 
+    fun openAppStore() = openSettings(SettingsPage.AppStore, widgets.activePage)
+
     fun openOwlApp(name: String) {
         if (widgets.isApp(name)) InstantActivity.startInstantly(context, OwlAppActivity.intent(context, name))
     }
 
     fun openVoice() {
         InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
+    }
+
+    fun backToVoice() {
+        InstantActivity.startInstantly(context, VoiceActivity.back(context))
     }
 
     fun editByVoice(spec: WidgetSpec) {
@@ -699,19 +851,12 @@ class Runtime(
         InstantActivity.startInstantly(context, EditorActivity.intent(context, path, done))
     }
 
-    fun expandNotifications(): Boolean =
-        performAccessibilityAction(R.string.gestures_notifications_toast, ShadeAccessibilityService::expandNotifications)
-
-    fun lockScreen(): Boolean =
-        performAccessibilityAction(R.string.gestures_lock_toast, ShadeAccessibilityService::lockScreen)
-
-    private fun performAccessibilityAction(
-        toastRes: Int,
-        action: () -> Boolean,
-    ): Boolean {
-        if (action()) return true
-        Toast.makeText(context, context.getString(toastRes), Toast.LENGTH_LONG).show()
-        ShadeAccessibilityService.openSettings(context)
+    @MainThread
+    fun expandNotifications(): Boolean {
+        if (!ScreenAgent.declared(context)) return false
+        if (ScreenAgent.expandNotifications()) return true
+        Toast.makeText(context, context.getString(R.string.gestures_notifications_toast), Toast.LENGTH_LONG).show()
+        runCatching { context.startActivity(ScreenAgent.settings()) }
         return false
     }
 
